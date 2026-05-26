@@ -1,0 +1,55 @@
+<html>
+	<head>
+		<title>
+			Welcome App
+		</title>
+		<style>
+			*{
+			text-align:center;
+			font-size:60px;
+			}
+			body{
+				background-color:lavender;	
+			}
+		</style>
+	</head>
+	<body>
+		<h1 style="text-align:center">Voting Age Checker</h1>
+		<form onsubmit="check(event)">
+			<input type="number" id="age" placeholder="Enter Your Age"/> <br><br>
+			<input type="submit" value="Validate Age">
+		</form>
+
+			<h2 id="msg"></h2>
+			
+			<script>
+
+			function check(event){
+				event.preventDefault();
+				let age = document.getElementById("age");
+				let msg = document.getElementById("msg");
+				
+				if (age.value === ""){
+							alert("Please Enter Your Age");
+							msg.textContent="";
+							age.focus();
+							return;
+						}
+					let a = parseFloat(age.value);
+					
+					if ((a<=0) || (a>100)){
+								alert("Age should be between 1 to 100");
+								msg.textContent="";
+								age.focus();
+								return;
+							}
+
+					if(a>=18)
+						msg.textContent="Yes You Can Vote";
+					else
+						msg.textContent="No u cant Vote";
+						
+				}
+			</script>
+	</body>
+</html>
